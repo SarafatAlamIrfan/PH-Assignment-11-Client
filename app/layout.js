@@ -1,6 +1,8 @@
 import "@fontsource-variable/unbounded";
 import "@fontsource-variable/manrope";
 import "./globals.css";
+import { Toaster } from "react-hot-toast";
+import AuthProvider from "@/components/providers/AuthProvider";
 
 export const metadata = {
   title: {
@@ -16,7 +18,13 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" data-theme="ekota">
       <body className="min-h-screen">
-        {children}
+        <AuthProvider>
+          {children}
+          <Toaster
+            position="top-center"
+            toastOptions={{ style: { fontFamily: "var(--font-sans)", fontSize: "14px" } }}
+          />
+        </AuthProvider>
       </body>
     </html>
   );
