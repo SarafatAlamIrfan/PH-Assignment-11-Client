@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 import { FiLogOut, FiMenu, FiUser, FiX, FiArrowLeft } from "react-icons/fi";
 import { useAuth } from "@/components/providers/AuthProvider";
 import Logo from "@/components/layout/Logo";
+import NotificationBell from "@/components/layout/NotificationBell";
 import Avatar from "@/components/ui/Avatar";
 import CreditBadge from "@/components/ui/CreditBadge";
 import Loader from "@/components/ui/Loader";
@@ -104,6 +105,7 @@ export default function DashboardShell({ children }) {
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
             <CreditBadge credits={user.credits} />
+            <NotificationBell />
             <div className="flex items-center gap-2 border-l border-mist pl-2 sm:pl-3">
               <Avatar src={user.photo} name={user.name} />
               <div className="hidden leading-tight sm:block">

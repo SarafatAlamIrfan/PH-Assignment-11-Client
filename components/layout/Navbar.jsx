@@ -7,6 +7,7 @@ import { FiGithub, FiMenu, FiX } from "react-icons/fi";
 import { useAuth } from "@/components/providers/AuthProvider";
 import Logo from "./Logo";
 import UserMenu from "./UserMenu";
+import NotificationBell from "./NotificationBell";
 import CreditBadge from "@/components/ui/CreditBadge";
 import { GITHUB_CLIENT_REPO } from "@/lib/constants";
 import { dashboardHome } from "@/lib/utils";
@@ -59,6 +60,7 @@ export default function Navbar() {
           ) : user ? (
             <>
               <CreditBadge credits={user.credits} />
+              <NotificationBell />
               <UserMenu />
               {developerButton}
             </>
@@ -77,6 +79,7 @@ export default function Navbar() {
 
         {/* mobile */}
         <div className="flex items-center gap-1 md:hidden">
+          {user && <NotificationBell />}
           {user && <UserMenu />}
           <button
             className="btn btn-ghost btn-sm btn-square"
