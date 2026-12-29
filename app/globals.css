@@ -35,6 +35,86 @@
   --noise: 0;
 }
 
+@theme {
+  --font-display: "Unbounded Variable", "Manrope Variable", sans-serif;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-jade: #0e7c5b;
+  --color-jade-dark: #0a5c44;
+  --color-ink: #14231c;
+  --color-marigold: #f4b23e;
+  --color-clay: #d9553b;
+  --color-mist: #dde6df;
+  --color-paper: #f3f5f1;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
+  background: var(--color-base-100);
+  color: var(--color-base-content);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* headings use the wide display face, kept tight */
+.font-display {
+  letter-spacing: -0.02em;
+}
+
+/* the fill meter - the one bold element of the brand */
+.meter {
+  height: 0.75rem;
+  border-radius: 999px;
+  background: var(--color-mist);
+  overflow: hidden;
+}
+.meter > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-marigold);
+}
+
+/* swiper pagination in brand colours */
+.ekota-swiper .swiper-pagination-bullet {
+  background: #ffffff;
+  opacity: 0.5;
+  width: 10px;
+  height: 10px;
+}
+.ekota-swiper .swiper-pagination-bullet-active {
+  background: var(--color-marigold);
+  opacity: 1;
+  width: 28px;
+  border-radius: 999px;
+}
+.testimonial-swiper .swiper-pagination-bullet-active {
+  background: var(--color-jade);
+}
+
+/* thin scrollbars inside tables and pop-ups */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-mist);
+  border-radius: 999px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-jade);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
