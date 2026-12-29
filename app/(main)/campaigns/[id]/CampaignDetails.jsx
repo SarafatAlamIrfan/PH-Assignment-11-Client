@@ -9,6 +9,7 @@ import Avatar from "@/components/ui/Avatar";
 import StatusBadge from "@/components/ui/StatusBadge";
 import ProgressMeter from "@/components/ui/ProgressMeter";
 import ContributeForm from "@/components/campaign/ContributeForm";
+import ReportButton from "@/components/campaign/ReportButton";
 import { daysLeft, formatDate, formatNumber, timeAgo } from "@/lib/utils";
 
 export default function CampaignDetails({ id }) {
@@ -72,6 +73,10 @@ export default function CampaignDetails({ id }) {
           <div className="mt-8 rounded-box border border-marigold/50 bg-marigold/10 p-5">
             <p className="flex items-center gap-2 font-bold"><FiGift className="text-jade" /> What supporters receive</p>
             <p className="mt-2 text-ink/80">{campaign.reward_info}</p>
+          </div>
+
+          <div className="mt-8">
+            <ReportButton campaignId={campaign._id} />
           </div>
         </div>
 
