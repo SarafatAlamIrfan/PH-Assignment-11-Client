@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 import { api } from "@/lib/api";
 import { useAuth } from "@/components/providers/AuthProvider";
+import GoogleButton from "@/components/forms/GoogleButton";
 import { dashboardHome, safeRedirect } from "@/lib/utils";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -93,6 +94,9 @@ export default function LoginForm() {
           Log in
         </button>
       </form>
+
+      <div className="divider my-6 text-xs text-ink/50">or</div>
+      <GoogleButton redirectTo={redirect} text="signin_with" />
 
       <p className="mt-6 text-center text-sm text-ink/65">
         New to Ekota?{" "}

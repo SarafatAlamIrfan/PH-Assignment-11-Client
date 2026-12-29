@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 import { FiCheck, FiEye, FiEyeOff, FiX } from "react-icons/fi";
 import { api } from "@/lib/api";
 import { useAuth } from "@/components/providers/AuthProvider";
+import GoogleButton from "@/components/forms/GoogleButton";
 import ImageUpload from "@/components/ui/ImageUpload";
 import { dashboardHome } from "@/lib/utils";
 import { SIGNUP_CREDITS } from "@/lib/constants";
@@ -152,6 +153,9 @@ export default function RegisterForm() {
           Create account
         </button>
       </form>
+
+      <div className="divider my-6 text-xs text-ink/50">or sign up as a {form.role} with</div>
+      <GoogleButton role={form.role} text="signup_with" />
 
       <p className="mt-6 text-center text-sm text-ink/65">
         Already have an account?{" "}
